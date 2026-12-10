@@ -18,7 +18,8 @@ class CertificateService
         ]);
 
         // Check if storage directory is writable
-        $storagePath = storage_path('app/public/certificates');
+        // Private disk: PDFs are only served through the key-checked download route
+        $storagePath = storage_path('app/certificates');
         if (!is_dir($storagePath)) {
             try {
                 mkdir($storagePath, 0755, true);
@@ -132,7 +133,7 @@ class CertificateService
 
         Log::info('Saving built-in template PDF', ['path' => $path]);
 
-        Storage::disk('public')->put($path, $dompdf->output());
+        Storage::disk('local')->put($path, $dompdf->output());
         
         Log::info('Built-in template PDF saved successfully', ['path' => $path]);
 
@@ -248,7 +249,7 @@ class CertificateService
 
         Log::info('Saving template-based PDF', ['path' => $path]);
 
-        Storage::disk('public')->put($path, $dompdf->output());
+        Storage::disk('local')->put($path, $dompdf->output());
         
         Log::info('Template-based PDF saved successfully', ['path' => $path]);
 
@@ -268,7 +269,7 @@ class CertificateService
 
     public function getCertificatePath(Certificate $certificate)
     {
-        return storage_path('app/public/' . $certificate->pdf_path);
+        return $certificate->pdfFullPath();
     }
 
     public function getCertificateMimeType(Certificate $certificate)
@@ -278,8 +279,6 @@ class CertificateService
 
     public function deleteCertificate(Certificate $certificate)
     {
-        if ($certificate->pdf_path) {
-            Storage::disk('public')->delete($certificate->pdf_path);
-        }
+        $certificate->deletePdf();
     }
 }

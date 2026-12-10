@@ -5,6 +5,7 @@
 @section('content')
 <style>
     .main-content { max-width: 1200px; margin: 0 auto; padding: 48px 40px 80px; }
+    @media (max-width: 768px) { .main-content { padding: 24px 16px 40px; } .page-title { font-size: 26px; } .page-header { flex-wrap: wrap; gap: 8px; } }
 
     .page-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; }
 
@@ -35,36 +36,17 @@
     }
 
     .filter-btn {
-        padding: 10px 20px; background: var(--ink); color: #fff;
+        padding: 10px 20px; background: var(--accent); color: #fff;
         border: none; border-radius: var(--radius-sm);
         font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;
         cursor: pointer;
     }
 
-    /* Log Table */
-    .log-table-wrap {
+    /* Log cards */
+    .log-table-wrap .empty-state {
         background: var(--card); border: 1px solid rgba(0,0,0,0.07);
-        border-radius: var(--radius-lg); overflow: hidden;
+        border-radius: var(--radius-lg);
     }
-
-    .log-table { width: 100%; border-collapse: collapse; }
-
-    .log-table th {
-        font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
-        text-transform: uppercase; color: var(--ink-muted);
-        padding: 14px 20px; text-align: left;
-        border-bottom: 1px solid rgba(0,0,0,0.06);
-        background: var(--surface);
-    }
-
-    .log-table td {
-        padding: 14px 20px; font-size: 14px; color: var(--ink-mid);
-        border-bottom: 1px solid rgba(0,0,0,0.04);
-        vertical-align: middle;
-    }
-
-    .log-table tr:last-child td { border-bottom: none; }
-    .log-table tr:hover td { background: var(--surface); }
 
     .action-badge {
         display: inline-flex; align-items: center; gap: 6px;
@@ -120,51 +102,42 @@
         @if($logs->count() === 0)
             <div class="empty-state">No activity logs found.</div>
         @else
-            <table class="log-table">
-                <thead>
-                    <tr>
-                        <th>Action</th>
-                        <th>Admin</th>
-                        <th>Participant</th>
-                        <th>Event</th>
-                        <th>Notes</th>
-                        <th>Time</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($logs as $log)
-                    <tr>
-                        <td>
-                            <span class="action-badge {{ $log->action_color }}">
-                                {{ $log->action_label }}
-                            </span>
-                        </td>
-                        <td style="font-weight:500;color:var(--ink);">{{ $log->admin_name }}</td>
-                        <td>
-                            @if($log->certificate_id)
-                                <a href="{{ route('admin.show', $log->certificate_id) }}" class="cert-link">{{ $log->certificate_name }}</a>
-                            @else
-                                <span style="color:var(--ink-faint);">—</span>
-                            @endif
-                        </td>
-                        <td>{{ $log->event_name ?? '—' }}</td>
-                        <td style="max-width:220px;">
-                            @if($log->notes)
-                                <span style="font-size:13px;color:var(--ink-muted);" title="{{ $log->notes }}">
-                                    {{ Str::limit($log->notes, 60) }}
-                                </span>
-                            @else
-                                <span style="color:var(--ink-faint);">—</span>
-                            @endif
-                        </td>
-                        <td style="font-size:13px;white-space:nowrap;">{{ $log->created_at->format('d M Y, H:i') }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <div style="padding: 16px 20px;">
-                {{ $logs->withQueryString()->links() }}
+            <div class="dcard-grid">
+                @foreach($logs as $log)
+                <article class="dcard">
+                    <div class="dcard-head">
+                        <div>
+                            <div class="dcard-title">{{ $log->admin_name }}</div>
+                            <div class="dcard-sub">{{ $log->created_at->format('d M Y, H:i') }} · {{ $log->created_at->diffForHumans() }}</div>
+                        </div>
+                        <span class="action-badge {{ $log->action_color }}">{{ $log->action_label }}</span>
+                    </div>
+                    <dl class="dcard-meta">
+                        <div>
+                            <dt>Participant</dt>
+                            <dd>
+                                @if($log->certificate_id)
+                                    <a href="{{ route('admin.show', $log->certificate_id) }}" class="cert-link">{{ $log->certificate_name }}</a>
+                                @else
+                                    <span style="color:var(--ink-faint);">—</span>
+                                @endif
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Event</dt>
+                            <dd>{{ $log->event_name ?? '—' }}</dd>
+                        </div>
+                        @if($log->notes)
+                        <div class="full">
+                            <dt>Notes</dt>
+                            <dd>{{ $log->notes }}</dd>
+                        </div>
+                        @endif
+                    </dl>
+                </article>
+                @endforeach
             </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $logs->withQueryString()->nextPageUrl() }}"></div>
         @endif
     </div>
 

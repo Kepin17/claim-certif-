@@ -55,7 +55,7 @@ class CertificateAdminController extends Controller
             $query->where('status', 'pending');
         })->withCount(['certificates' => function($query) {
             $query->where('status', 'pending');
-        }])->latest()->paginate(10);
+        }])->latest()->paginate(12);
         return view('admin.pending', compact('events'));
     }
 
@@ -65,7 +65,7 @@ class CertificateAdminController extends Controller
         $certificates = Certificate::where('event_id', $eventId)
             ->where('status', 'pending')
             ->latest()
-            ->paginate(20);
+            ->paginate(12);
         return view('admin.pending-by-event', compact('event', 'certificates'));
     }
 
@@ -75,7 +75,7 @@ class CertificateAdminController extends Controller
             $query->where('status', 'rejected');
         })->withCount(['certificates' => function($query) {
             $query->where('status', 'rejected');
-        }])->latest()->paginate(10);
+        }])->latest()->paginate(12);
         return view('admin.rejected', compact('events'));
     }
 
@@ -85,7 +85,7 @@ class CertificateAdminController extends Controller
         $certificates = Certificate::where('event_id', $eventId)
             ->where('status', 'rejected')
             ->latest()
-            ->paginate(20);
+            ->paginate(12);
         return view('admin.rejected-by-event', compact('event', 'certificates'));
     }
 
@@ -96,7 +96,7 @@ class CertificateAdminController extends Controller
             $query->whereIn('status', ['generated', 'sent']);
         })->withCount(['certificates' => function($query) {
             $query->whereIn('status', ['generated', 'sent']);
-        }])->latest()->paginate(10);
+        }])->latest()->paginate(12);
 
         return view('admin.generated', compact('events'));
     }
@@ -107,7 +107,7 @@ class CertificateAdminController extends Controller
         $certificates = Certificate::where('event_id', $eventId)
             ->whereIn('status', ['generated', 'sent'])
             ->latest()
-            ->paginate(20);
+            ->paginate(12);
 
         return view('admin.generated-by-event', compact('event', 'certificates'));
     }
@@ -263,9 +263,7 @@ class CertificateAdminController extends Controller
         }
 
         // Delete PDF file if exists
-        if ($certificate->pdf_path) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($certificate->pdf_path);
-        }
+        $certificate->deletePdf();
 
         // Delete attendance photo if exists
         if ($certificate->attendance_photo) {
@@ -403,7 +401,7 @@ class CertificateAdminController extends Controller
             })
             ->when($request->action, fn($q) => $q->where('action', $request->action))
             ->latest()
-            ->paginate(15);
+            ->paginate(12);
 
         return view('admin.activity-log', compact('logs'));
     }
@@ -423,7 +421,7 @@ class CertificateAdminController extends Controller
                   ->orWhere('event', 'like', '%' . $query . '%');
             })
             ->latest()
-            ->paginate(20)
+            ->paginate(12)
             ->withQueryString();
 
         return view('admin.search', compact('results', 'query'));
@@ -642,17 +640,18 @@ class CertificateAdminController extends Controller
 
         $zip = new \ZipArchive();
         $zipFileName = 'Certificates_' . preg_replace('/[^A-Za-z0-9\-]/', '_', $event->title) . '_' . date('YmdHis') . '.zip';
-        $zipPath = storage_path('app/public/temp/' . $zipFileName);
+        // Build outside the public disk so the archive is never reachable via /storage
+        $zipPath = storage_path('app/temp/' . $zipFileName);
 
-        if (!is_dir(storage_path('app/public/temp'))) {
-            mkdir(storage_path('app/public/temp'), 0755, true);
+        if (!is_dir(storage_path('app/temp'))) {
+            mkdir(storage_path('app/temp'), 0755, true);
         }
 
         if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === TRUE) {
             foreach ($certificates as $cert) {
                 if ($cert->pdf_path) {
-                    $localPdfPath = storage_path('app/public/' . $cert->pdf_path);
-                    if (file_exists($localPdfPath)) {
+                    $localPdfPath = $cert->pdfFullPath();
+                    if ($localPdfPath && file_exists($localPdfPath)) {
                         // Nama file di dalam zip
                         $fileNameInZip = basename($localPdfPath);
                         $zip->addFile($localPdfPath, $fileNameInZip);

@@ -95,7 +95,7 @@ class GenerateCertificate implements ShouldQueue
 
             if (!$drive->isEnabled()) return;
 
-            $localPath = storage_path('app/public/' . $pdfPath);
+            $localPath = storage_path('app/' . $pdfPath);
             $eventName = $certificate->event ?? 'Uncategorized';
             $sanitized = preg_replace('/[^a-zA-Z0-9-]/', '-', $certificate->name);
             $filename  = $certificate->certificate_number . '-' . $sanitized . '.pdf';

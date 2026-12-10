@@ -29,7 +29,7 @@ class UserController extends Controller
             $query->where('is_active', $request->status === 'active');
         }
 
-        $users = $query->latest()->paginate(15);
+        $users = $query->latest()->paginate(12);
 
         return view('admin.users.index', compact('users'));
     }
@@ -46,7 +46,7 @@ class UserController extends Controller
 
     private function allowedRoles(): string
     {
-        return auth()->user()->isSuperAdmin() ? 'admin,superadmin' : 'admin';
+        return auth()->user()->isSuperAdmin() ? 'user,admin,superadmin' : 'user,admin';
     }
 
     public function create()

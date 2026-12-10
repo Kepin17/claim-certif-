@@ -55,7 +55,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 14px;
@@ -69,7 +69,7 @@
     }
 
     .create-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .create-btn:active {
@@ -84,45 +84,19 @@
         overflow: hidden;
     }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
+    /* Event cards */
+    .table-container.cards { background: none; border: none; border-radius: 0; overflow: visible; }
+    .ev-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .ev-card { padding: 0; overflow: hidden; gap: 0; }
+    .ev-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+    .ev-cover-empty {
+        display: flex; align-items: center; justify-content: center;
+        color: var(--accent);
+        background: linear-gradient(135deg, var(--accent-lt), var(--surface));
     }
-
-    thead {
-        background: rgba(0,0,0,0.02);
-        border-bottom: 1px solid rgba(0,0,0,0.07);
-    }
-
-    th {
-        font-family: 'Geist', sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--ink-muted);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        text-align: left;
-        padding: 14px 24px;
-    }
-
-    tbody tr {
-        border-bottom: 1px solid rgba(0,0,0,0.05);
-        transition: background 0.2s;
-    }
-
-    tbody tr:hover {
-        background: rgba(0,0,0,0.02);
-    }
-
-    tbody tr:last-child {
-        border-bottom: none;
-    }
-
-    td {
-        font-size: 14px;
-        color: var(--ink-mid);
-        padding: 16px 24px;
-    }
+    .ev-cover-empty svg { width: 32px; height: 32px; opacity: 0.7; }
+    .ev-body { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 18px; flex: 1; }
+    .ev-meta { grid-template-columns: 1fr 1fr 1fr; }
 
     .event-name {
         font-weight: 500;
@@ -239,7 +213,6 @@
     @media (max-width: 640px) {
         .main-content { padding: 32px 20px 60px; }
         .page-title { font-size: 26px; }
-        .table-container { overflow-x: auto; }
     }
 </style>
 
@@ -250,18 +223,18 @@
         <a href="{{ route('admin.dashboard') }}" class="back-link">Back to Dashboard</a>
     </div>
 
-    <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+    <div class="btn-row">
         <a href="{{ route('admin.events.create') }}" class="create-btn" style="margin-bottom: 0;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
             Create New Event
         </a>
-        <a href="#" class="create-btn" style="margin-bottom: 0; background: #10B981;" onclick="openImportModal(event)">
+        <a href="#" class="create-btn btn-secondary" style="margin-bottom: 0;" onclick="openImportModal(event)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Import Excel
         </a>
-        <a href="#" class="create-btn" style="margin-bottom: 0; background: #3B82F6;" onclick="openManualModal(event)">
+        <a href="#" class="create-btn btn-secondary" style="margin-bottom: 0;" onclick="openManualModal(event)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             Kirim Manual
         </a>
@@ -272,83 +245,83 @@
             <div class="empty-state">No events found.</div>
         </div>
     @else
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Poster</th>
-                        <th>Name</th>
-                        <th>Date</th>
-                        <th>Location</th>
-                        <th>Status</th>
-                        <th>Claims</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($events as $event)
-                        <tr>
-                            <td>
-                                @if($event->poster)
-                                    <img src="{{ asset('storage/' . $event->poster) }}" alt="{{ $event->name }}" class="event-poster">
-                                @else
-                                    <div class="event-poster-placeholder">No Poster</div>
-                                @endif
-                            </td>
-                            <td>
-                                <div class="event-name">{{ $event->name }}</div>
+        <div class="table-container cards">
+            <div class="dcard-grid ev-grid">
+                @foreach($events as $event)
+                <article class="dcard ev-card">
+                    <a href="{{ route('admin.events.show', $event) }}" tabindex="-1" aria-hidden="true">
+                        @if($event->poster)
+                            <img src="{{ asset('storage/' . $event->poster) }}" alt="" class="ev-cover" loading="lazy">
+                        @else
+                            <div class="ev-cover ev-cover-empty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                        @endif
+                    </a>
+                    <div class="ev-body">
+                        <div class="dcard-head">
+                            <div style="min-width:0;">
+                                <div class="dcard-title"><a href="{{ route('admin.events.show', $event) }}">{{ $event->name }}</a></div>
                                 @if($event->description)
-                                    <div class="event-desc">{{ Str::limit($event->description, 50) }}</div>
+                                    <div class="dcard-sub">{{ Str::limit($event->description, 80) }}</div>
                                 @endif
-                            </td>
-                            <td>{{ $event->date ? $event->date->format('d F Y') : 'N/A' }}</td>
-                            <td>{{ $event->location ?? 'N/A' }}</td>
-                            <td>
-                                @if($event->is_active)
-                                    <span class="status-badge status-active">Active</span>
-                                @else
-                                    <span class="status-badge status-inactive">Inactive</span>
-                                @endif
-                            </td>
-                            <td>{{ $event->certificates->count() }}</td>
-                            <td>
-                                <div class="actions">
-                                    <a href="{{ route('admin.events.show', $event) }}" class="action-link view" title="View">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                                        </svg>
-                                    </a>
-                                    <a href="{{ route('admin.events.edit', $event) }}" class="action-link edit" title="Edit">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                                        </svg>
-                                    </a>
-                                    <form action="{{ route('admin.events.toggle', $event) }}" method="POST" class="action-form">
-                                        @csrf
-                                        <button type="submit" class="action-link toggle" title="Toggle Status">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
-                                            </svg>
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('admin.events.destroy', $event) }}" method="POST" class="action-form" onsubmit="return confirm('Are you sure?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="action-link delete" title="Delete">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
-                                            </svg>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <div class="pagination">
-                {{ $events->links() }}
+                            </div>
+                            @if($event->is_active)
+                                <span class="status-badge status-active">Active</span>
+                            @else
+                                <span class="status-badge status-inactive">Inactive</span>
+                            @endif
+                        </div>
+                        <dl class="dcard-meta ev-meta">
+                            <div>
+                                <dt>Date</dt>
+                                <dd>{{ $event->date ? $event->date->format('d M Y') : 'N/A' }}</dd>
+                            </div>
+                            <div>
+                                <dt>Location</dt>
+                                <dd>{{ $event->location ?? 'N/A' }}</dd>
+                            </div>
+                            <div>
+                                <dt>Claims</dt>
+                                <dd>{{ $event->certificates->count() }}</dd>
+                            </div>
+                        </dl>
+                        <div class="dcard-foot">
+                            <div class="actions">
+                            <a href="{{ route('admin.events.show', $event) }}" class="action-link view" title="View">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </a>
+                            <a href="{{ route('admin.events.edit', $event) }}" class="action-link edit" title="Edit">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </a>
+                            <form action="{{ route('admin.events.toggle', $event) }}" method="POST" class="action-form">
+                                @csrf
+                                <button type="submit" class="action-link toggle" title="Toggle Status">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+                                    </svg>
+                                </button>
+                            </form>
+                            <form action="{{ route('admin.events.destroy', $event) }}" method="POST" class="action-form" onsubmit="return confirm('Are you sure?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="action-link delete" title="Delete">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                        </div>
+                    </div>
+                </article>
+                @endforeach
             </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $events->withQueryString()->nextPageUrl() }}"></div>
         </div>
     @endif
 

@@ -122,7 +122,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 14px;
@@ -137,7 +137,7 @@
     }
 
     .action-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .action-btn:active {

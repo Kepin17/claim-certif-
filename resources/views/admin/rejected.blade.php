@@ -190,8 +190,8 @@
                     </div>
                 </div>
             @endforeach
-            {{ $events->links() }}
         </div>
+            <div class="infinite-sentinel" data-infinite-next="{{ $events->withQueryString()->nextPageUrl() }}"></div>
     @endif
 
 </div>

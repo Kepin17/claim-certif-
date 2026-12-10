@@ -110,7 +110,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 13px;
@@ -123,7 +123,7 @@
     }
 
     .action-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .action-btn:active {
@@ -144,7 +144,7 @@
     }
 
     .action-form button {
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 13px;
@@ -158,7 +158,7 @@
     }
 
     .action-form button:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .action-form button:active {
@@ -250,9 +250,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="pagination">
-            {{ $certificates->links() }}
-        </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $certificates->withQueryString()->nextPageUrl() }}"></div>
     @endif
 
 </div>

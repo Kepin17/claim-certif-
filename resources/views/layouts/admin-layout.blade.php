@@ -487,6 +487,106 @@
             .bottom-nav, .bn-item, .bn-item svg, .bn-sheet, .bn-backdrop { transition: none; }
         }
 
+
+
+        /* ── BUTTON ROWS (page-level actions) ── */
+        .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; }
+        .btn-row > form { margin: 0; display: flex; }
+        .btn-row a, .btn-row button { white-space: nowrap; }
+        .btn-secondary {
+            background: var(--card) !important;
+            color: var(--ink) !important;
+            border: 1px solid rgba(0,0,0,0.1) !important;
+        }
+        .btn-secondary:hover { background: var(--surface) !important; border-color: rgba(0,0,0,0.18) !important; }
+        [data-theme="dark"] .btn-secondary { border-color: rgba(255,255,255,0.14) !important; }
+
+        @media (max-width: 768px) {
+            .page-header { flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-bottom: 20px !important; }
+            .page-header > * { min-width: 0; }
+            .page-title { font-size: 26px !important; overflow-wrap: anywhere; }
+            .btn-row { gap: 8px; width: 100%; }
+            .btn-row > a, .btn-row > button, .btn-row > form { flex: 1 1 calc(50% - 4px); }
+            .btn-row > :first-child:nth-last-child(odd) { flex-basis: 100%; }
+            .btn-row a, .btn-row button { justify-content: center; min-height: 44px; width: 100%; }
+            /* Filter bars: stack inputs and make the submit full width */
+            .filters, .filter-bar { flex-direction: column; align-items: stretch !important; }
+            .filters > *, .filter-bar > * { width: 100% !important; max-width: none !important; }
+        }
+
+
+        /* ── INFINITE SCROLL ── */
+        .infinite-sentinel { height: 1px; }
+        .infinite-sentinel.loading {
+            height: 28px; width: 28px; margin: 24px auto;
+            border: 2.5px solid var(--accent-lt); border-top-color: var(--accent);
+            border-radius: 50%; animation: inf-spin 0.7s linear infinite;
+        }
+        @keyframes inf-spin { to { transform: rotate(360deg); } }
+
+        /* ── DATA CARDS (replaces tables in admin lists) ── */
+        .dcard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 14px;
+        }
+        .dcard {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+            padding: 18px;
+            background: var(--card);
+            border: 1px solid rgba(0,0,0,0.07);
+            border-radius: var(--radius-lg);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            animation: dcard-in 0.4s cubic-bezier(0.32,0.72,0,1) both;
+        }
+        .dcard:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-color: rgba(0,0,0,0.12); }
+        .dcard-grid > .dcard:nth-child(2) { animation-delay: 0.03s; }
+        .dcard-grid > .dcard:nth-child(3) { animation-delay: 0.06s; }
+        .dcard-grid > .dcard:nth-child(4) { animation-delay: 0.09s; }
+        .dcard-grid > .dcard:nth-child(n+5) { animation-delay: 0.12s; }
+        @keyframes dcard-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        .dcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .dcard-head-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .dcard-title { font-size: 15px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+        .dcard-title a { color: inherit; text-decoration: none; }
+        .dcard-title a:hover { color: var(--accent); }
+        .dcard-sub { margin-top: 2px; font-size: 12.5px; color: var(--ink-muted); overflow-wrap: anywhere; }
+        .dcard-thumb { width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; object-fit: cover; background: var(--surface); }
+        .dcard-avatar {
+            width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent-lt); color: var(--accent);
+            font-size: 14px; font-weight: 600; text-transform: uppercase;
+        }
+
+        .dcard-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+        .dcard-meta > div { min-width: 0; }
+        .dcard-meta .full { grid-column: 1 / -1; }
+        .dcard-meta dt { font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted); }
+        .dcard-meta dd { margin: 3px 0 0; font-size: 13px; color: var(--ink-mid); overflow-wrap: anywhere; }
+
+        .dcard-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+            margin-top: auto; padding-top: 12px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .dcard-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .dcard-actions form { margin: 0; }
+
+        [data-theme="dark"] .dcard { border-color: rgba(255,255,255,0.08); }
+        [data-theme="dark"] .dcard-foot { border-color: rgba(255,255,255,0.06); }
+
+        @media (max-width: 768px) {
+            .dcard-grid { grid-template-columns: 1fr; gap: 10px; }
+            .dcard { padding: 16px; border-radius: var(--radius-md); }
+        }
+        @media (hover: none) { .dcard:hover { transform: none; box-shadow: none; } }
+        @media (prefers-reduced-motion: reduce) { .dcard { animation: none; } }
+
         /* ── PROGRESS OVERLAY ── */
         .px-overlay {
             position: fixed;
@@ -922,7 +1022,31 @@
             document.getElementById('bnBackdrop').addEventListener('click', () => setOpen(false));
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
         })();
-    </script>
+    
+    // Infinite scroll: a .infinite-sentinel right after a list container loads the next page's items into it.
+    document.querySelectorAll('.infinite-sentinel').forEach(function (sentinel) {
+        var list = sentinel.previousElementSibling;
+        if (!list || !sentinel.dataset.infiniteNext) { sentinel.remove(); return; }
+        var loading = false;
+        var io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting || loading) return;
+            loading = true;
+            sentinel.classList.add('loading');
+            fetch(sentinel.dataset.infiniteNext, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                .then(function (html) {
+                    var next = new DOMParser().parseFromString(html, 'text/html').querySelector('.infinite-sentinel');
+                    var items = next && next.previousElementSibling;
+                    if (items) list.append.apply(list, Array.from(items.children));
+                    var url = next && next.dataset.infiniteNext;
+                    if (url) { sentinel.dataset.infiniteNext = url; loading = false; sentinel.classList.remove('loading'); }
+                    else { io.disconnect(); sentinel.remove(); } // all data loaded: stop
+                })
+                .catch(function () { loading = false; sentinel.classList.remove('loading'); });
+        }, { rootMargin: '400px 0px' });
+        io.observe(sentinel);
+    });
+</script>
 
 </body>
 </html>

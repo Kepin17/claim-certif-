@@ -8,15 +8,13 @@ use App\Http\Controllers\Admin\UserController;
 // User Profile Routes
 Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [\App\Http\Controllers\Admin\AuthController::class, 'showUserProfile'])->name('user.profile');
-    Route::put('/profile', [\App\Http\Controllers\Admin\AuthController::class, 'updateUserProfile'])->name('user.profile.update');
-    Route::put('/profile/password', [\App\Http\Controllers\Admin\AuthController::class, 'updateUserPassword'])->name('user.password.update');
-    Route::post('/profile/verify-email', [\App\Http\Controllers\Admin\AuthController::class, 'verifyEmailChange'])->name('user.profile.verify-email');
+    Route::put('/profile', [\App\Http\Controllers\Admin\AuthController::class, 'updateUserProfile'])->name('user.profile.update')->middleware('throttle:10,1');
+    Route::put('/profile/password', [\App\Http\Controllers\Admin\AuthController::class, 'updateUserPassword'])->name('user.password.update')->middleware('throttle:5,1');
+    Route::post('/profile/verify-email', [\App\Http\Controllers\Admin\AuthController::class, 'verifyEmailChange'])->name('user.profile.verify-email')->middleware('throttle:10,1');
 });
 
 // User Routes
 Route::get('/', [CertificateController::class, 'index'])->name('certificate.index');
-Route::get('/track-certificate', [CertificateController::class, 'track'])->name('certificate.track');
-Route::post('/track-certificate', [CertificateController::class, 'track'])->name('certificate.track.submit')->middleware('throttle:10,1');
 Route::get('/certificate-status/{uniqueKey}', [CertificateController::class, 'status'])->name('certificate.status')->middleware('throttle:30,1');
 
 // Protected User Routes (require authentication)
@@ -24,6 +22,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/claim-certificate/{slug}', [CertificateController::class, 'showClaimForm'])->name('certificate.claim-form');
     Route::post('/claim-certificate', [CertificateController::class, 'store'])->name('certificate.store')->middleware('throttle:5,1');
     Route::get('/my-certificates', [CertificateController::class, 'participantDashboard'])->name('certificate.participant-dashboard');
+    // Track only looks up claims of the signed-in account (no email-based lookup of other people)
+    Route::get('/track-certificate', [CertificateController::class, 'track'])->name('certificate.track');
+    Route::post('/track-certificate', [CertificateController::class, 'track'])->name('certificate.track.submit')->middleware('throttle:10,1');
 });
 Route::get('/download-certificate', [CertificateController::class, 'download'])->name('certificate.download')->middleware('throttle:20,1');
 Route::get('/download-certificate/{certificateNumber}', function($certificateNumber) {
@@ -88,17 +89,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'otp.verified'])->gr
 
 // Shared Login Route (for both admin and regular users)
 Route::get('/login', [\App\Http\Controllers\Admin\AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
-Route::post('/login', [\App\Http\Controllers\Admin\AuthController::class, 'login'])->name('login.post')->middleware('guest');
-Route::get('/check-email', [\App\Http\Controllers\Admin\AuthController::class, 'checkEmail'])->name('check.email');
+Route::post('/login', [\App\Http\Controllers\Admin\AuthController::class, 'login'])->name('login.post')->middleware(['guest', 'throttle:10,1']);
+Route::get('/check-email', [\App\Http\Controllers\Admin\AuthController::class, 'checkEmail'])->name('check.email')->middleware('throttle:20,1');
 
 // Password Reset Routes
 Route::get('/forgot-password', [\App\Http\Controllers\PasswordResetController::class, 'showForgotForm'])->name('password.request')->middleware('guest');
-Route::post('/forgot-password', [\App\Http\Controllers\PasswordResetController::class, 'sendResetLink'])->name('password.email')->middleware('guest');
+Route::post('/forgot-password', [\App\Http\Controllers\PasswordResetController::class, 'sendResetLink'])->name('password.email')->middleware(['guest', 'throttle:5,1']);
 Route::get('/reset-password/{token}', [\App\Http\Controllers\PasswordResetController::class, 'showResetForm'])->name('password.reset')->middleware('guest');
-Route::post('/reset-password', [\App\Http\Controllers\PasswordResetController::class, 'resetPassword'])->name('password.update')->middleware('guest');
+Route::post('/reset-password', [\App\Http\Controllers\PasswordResetController::class, 'resetPassword'])->name('password.update')->middleware(['guest', 'throttle:10,1']);
 Route::post('/logout', [\App\Http\Controllers\Admin\AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 // OTP Verification Routes (for admin users)
 Route::get('/otp/verify', [\App\Http\Controllers\Admin\AuthController::class, 'showOTPVerify'])->name('otp.verify');
-Route::post('/otp/verify', [\App\Http\Controllers\Admin\AuthController::class, 'verifyOTP'])->name('otp.verify.post');
+Route::post('/otp/verify', [\App\Http\Controllers\Admin\AuthController::class, 'verifyOTP'])->name('otp.verify.post')->middleware('throttle:10,1');
 Route::get('/otp/resend', [\App\Http\Controllers\Admin\AuthController::class, 'resendOTP'])->name('otp.resend');

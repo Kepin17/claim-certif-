@@ -109,7 +109,7 @@
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 14px;
@@ -122,7 +122,7 @@
     }
 
     .view-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .view-btn:active {
@@ -183,8 +183,8 @@
                     </div>
                 </div>
             @endforeach
-            {{ $events->links() }}
         </div>
+            <div class="infinite-sentinel" data-infinite-next="{{ $events->withQueryString()->nextPageUrl() }}"></div>
     @endif
 
 </div>

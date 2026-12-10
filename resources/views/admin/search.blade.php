@@ -23,38 +23,16 @@
     .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,120,246,0.1); }
 
     .search-btn {
-        padding: 14px 24px; background: var(--ink); color: #fff;
+        padding: 14px 24px; background: var(--accent); color: #fff;
         border: none; border-radius: var(--radius-sm);
         font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;
         cursor: pointer; transition: background 0.2s;
     }
-    .search-btn:hover { background: #2A2821; }
+    .search-btn:hover { background: var(--accent-mid); }
 
     .results-info { font-size: 13px; color: var(--ink-muted); margin-bottom: 20px; }
 
-    /* Table */
-    .results-table-wrap {
-        background: var(--card); border: 1px solid rgba(0,0,0,0.07);
-        border-radius: var(--radius-lg); overflow: hidden;
-    }
-
-    .results-table { width: 100%; border-collapse: collapse; }
-
-    .results-table th {
-        font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
-        text-transform: uppercase; color: var(--ink-muted);
-        padding: 14px 20px; text-align: left;
-        border-bottom: 1px solid rgba(0,0,0,0.06);
-        background: var(--surface);
-    }
-
-    .results-table td {
-        padding: 14px 20px; font-size: 14px; color: var(--ink-mid);
-        border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: middle;
-    }
-
-    .results-table tr:last-child td { border-bottom: none; }
-    .results-table tr:hover td { background: var(--surface); }
+    @media (max-width: 768px) { .main-content { padding: 24px 16px 40px; } }
 
     .status-badge {
         display: inline-block; font-size: 10px; font-weight: 600;
@@ -63,6 +41,7 @@
     }
     .status-badge.pending { background: rgba(251,191,36,0.15); color: #92400E; }
     .status-badge.generated, .status-badge.sent { background: var(--accent-lt); color: var(--accent); }
+    .status-badge.approved { background: rgba(16,185,129,0.12); color: #047857; }
     .status-badge.rejected { background: var(--danger-lt); color: var(--danger); }
 
     .view-link { color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px; }
@@ -100,40 +79,42 @@
                     <p>Try searching by a different name, email, or certificate number.</p>
                 </div>
             @else
-                <div class="results-table-wrap">
-                    <table class="results-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Event</th>
-                                <th>Certificate #</th>
-                                <th>Status</th>
-                                <th>Submitted</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($results as $cert)
-                            <tr>
-                                <td style="font-weight:500;color:var(--ink);">{{ $cert->name }}</td>
-                                <td>{{ $cert->email }}</td>
-                                <td>{{ $cert->event }}</td>
-                                <td style="font-family:monospace;font-size:13px;">{{ $cert->certificate_number ?? '—' }}</td>
-                                <td>
-                                    <span class="status-badge {{ $cert->status }}">{{ $cert->status }}</span>
-                                </td>
-                                <td style="font-size:13px;white-space:nowrap;">{{ $cert->created_at->format('d M Y') }}</td>
-                                <td>
-                                    <a href="{{ route('admin.show', $cert->id) }}" class="view-link">View →</a>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    <div style="padding:16px 20px;">
-                        {{ $results->withQueryString()->links() }}
+                <div>
+                    <div class="dcard-grid">
+                        @foreach($results as $cert)
+                        <article class="dcard">
+                            <div class="dcard-head">
+                                <div class="dcard-head-main">
+                                    <div class="dcard-avatar">{{ mb_substr($cert->name, 0, 1) }}</div>
+                                    <div style="min-width:0;">
+                                        <div class="dcard-title"><a href="{{ route('admin.show', $cert->id) }}">{{ $cert->name }}</a></div>
+                                        <div class="dcard-sub">{{ $cert->email }}</div>
+                                    </div>
+                                </div>
+                                <span class="status-badge {{ $cert->status }}">{{ $cert->status }}</span>
+                            </div>
+                            <dl class="dcard-meta">
+                                <div class="full">
+                                    <dt>Event</dt>
+                                    <dd>{{ $cert->event }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Certificate #</dt>
+                                    <dd style="font-family:monospace;">{{ $cert->certificate_number ?? '—' }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Submitted</dt>
+                                    <dd>{{ $cert->created_at->format('d M Y') }}</dd>
+                                </div>
+                            </dl>
+                            <div class="dcard-foot">
+                                <span class="dcard-sub" style="margin:0;">{{ $cert->created_at->diffForHumans() }}</span>
+                                <a href="{{ route('admin.show', $cert->id) }}" class="view-link">View →</a>
+                            </div>
+                        </article>
+                        @endforeach
                     </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $results->withQueryString()->nextPageUrl() }}"></div>
                 </div>
             @endif
         @endif

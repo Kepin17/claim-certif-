@@ -133,7 +133,7 @@
         display: none;
         position: sticky;
         bottom: 24px;
-        background: var(--ink);
+        background: #131210;
         color: #fff;
         border-radius: var(--radius-lg);
         padding: 14px 20px;
@@ -278,7 +278,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 13px;
@@ -291,7 +291,7 @@
     }
 
     .action-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .action-btn:active {
@@ -420,9 +420,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="pagination">
-            {{ $certificates->links() }}
-        </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $certificates->withQueryString()->nextPageUrl() }}"></div>
 
         <!-- Bulk action sticky bar -->
         <form id="bulkApproveForm" action="{{ route('admin.bulk-approve') }}" method="POST" style="display:none;" data-progress="Approving claims" data-progress-steps="Validating claims…|Assigning certificate numbers…|Queueing certificate generation…|Finishing up…">
@@ -488,7 +486,7 @@ function updateBulkBar() {
     document.getElementById('selectedCount').textContent = ids.length > 0 ? ids.length + ' selected' : '';
 }
 
-document.querySelectorAll('.cert-checkbox').forEach(cb => cb.addEventListener('change', updateBulkBar));
+document.addEventListener('change', e => { if (e.target.classList.contains('cert-checkbox')) updateBulkBar(); });
 
 document.getElementById('selectAll').addEventListener('change', function() {
     document.querySelectorAll('.cert-checkbox').forEach(cb => cb.checked = this.checked);

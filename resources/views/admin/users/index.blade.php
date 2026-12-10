@@ -18,12 +18,12 @@
 
     .btn-create {
         display: inline-flex; align-items: center; gap: 7px;
-        padding: 10px 20px; background: var(--ink); color: #fff;
+        padding: 10px 20px; background: var(--accent); color: #fff;
         font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500;
         border-radius: var(--radius-sm); text-decoration: none;
         transition: background 0.2s;
     }
-    .btn-create:hover { background: #2A2821; }
+    .btn-create:hover { background: var(--accent-mid); }
 
     /* Alert */
     .alert {
@@ -53,33 +53,17 @@
     }
 
     .filter-btn {
-        padding: 9px 18px; background: var(--ink); color: #fff;
+        padding: 9px 18px; background: var(--accent); color: #fff;
         border: none; border-radius: var(--radius-sm); font-family: 'Geist', sans-serif;
         font-size: 13px; font-weight: 500; cursor: pointer;
     }
 
-    /* Table */
-    .table-wrap {
+    /* Cards */
+    .table-wrap > .empty-state {
         background: var(--card); border: 1px solid rgba(0,0,0,0.07);
-        border-radius: var(--radius-lg); overflow: hidden;
+        border-radius: var(--radius-lg);
     }
-
-    .user-table { width: 100%; border-collapse: collapse; }
-
-    .user-table th {
-        font-size: 11px; font-weight: 500; letter-spacing: 0.07em;
-        text-transform: uppercase; color: var(--ink-muted);
-        padding: 13px 20px; text-align: left;
-        border-bottom: 1px solid rgba(0,0,0,0.06); background: var(--surface);
-    }
-
-    .user-table td {
-        padding: 14px 20px; font-size: 14px; color: var(--ink-mid);
-        border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: middle;
-    }
-
-    .user-table tr:last-child td { border-bottom: none; }
-    .user-table tr:hover td { background: var(--surface); }
+    @media (max-width: 768px) { .main-content { padding: 24px 16px 40px; } }
 
     .user-avatar {
         width: 32px; height: 32px; border-radius: 50%;
@@ -97,6 +81,7 @@
         padding: 3px 9px; border-radius: 100px;
     }
     .role-badge.admin      { background: rgba(59,130,246,0.12); color: #2563EB; }
+    .role-badge.user       { background: rgba(0,0,0,0.06); color: var(--ink-mid); }
     .role-badge.superadmin { background: rgba(139,92,246,0.12); color: #7C3AED; }
 
     .status-pill {
@@ -162,6 +147,7 @@
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email…" class="filter-input">
         <select name="role" class="filter-select">
             <option value="">All Roles</option>
+            <option value="user"       {{ request('role') === 'user'       ? 'selected' : '' }}>User</option>
             <option value="admin"      {{ request('role') === 'admin'      ? 'selected' : '' }}>Admin</option>
             <option value="superadmin" {{ request('role') === 'superadmin' ? 'selected' : '' }}>Superadmin</option>
         </select>
@@ -180,68 +166,68 @@
         @if($users->count() === 0)
             <div class="empty-state">No users found.</div>
         @else
-            <table class="user-table">
-                <thead>
-                    <tr>
-                        <th>User</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Joined</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($users as $user)
-                    @php $canManage = auth()->user()->isSuperAdmin() || !$user->isSuperAdmin(); @endphp
-                    <tr>
-                        <td>
-                            <span class="user-avatar">{{ mb_substr($user->name, 0, 1) }}</span>
-                            <span class="user-name">{{ $user->name }}</span>
-                            @if($user->id === auth()->id())
-                                <span class="you-badge">You</span>
-                            @endif
-                        </td>
-                        <td>{{ $user->email }}</td>
-                        <td><span class="role-badge {{ $user->role }}">{{ $user->role }}</span></td>
-                        <td style="font-size:13px;">{{ $user->created_at->format('d M Y') }}</td>
-                        <td>
-                            @if($user->id !== auth()->id() && $canManage)
-                                <form action="{{ route('admin.users.toggle-active', $user) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    <button type="submit" class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" title="Click to toggle">
-                                        <span class="dot"></span>
-                                        {{ $user->is_active ? 'Active' : 'Inactive' }}
-                                    </button>
-                                </form>
-                            @else
-                                <span class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" style="cursor:default;">
-                                    <span class="dot"></span>{{ $user->is_active ? 'Active' : 'Inactive' }}
-                                </span>
-                            @endif
-                        </td>
-                        <td>
-                            <div class="actions">
-                                @if($canManage)
-                                <a href="{{ route('admin.users.edit', $user) }}" class="btn-edit">Edit</a>
-                                @endif
-                                @if($user->id !== auth()->id() && $canManage)
-                                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                          onsubmit="return confirm('Delete user {{ addslashes($user->name) }}? This cannot be undone.');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn-delete">Delete</button>
-                                    </form>
-                                @endif
+            <div class="dcard-grid">
+                @foreach($users as $user)
+                @php $canManage = auth()->user()->isSuperAdmin() || !$user->isSuperAdmin(); @endphp
+                <article class="dcard">
+                    <div class="dcard-head">
+                        <div class="dcard-head-main">
+                            <div class="dcard-avatar">{{ mb_substr($user->name, 0, 1) }}</div>
+                            <div style="min-width:0;">
+                                <div class="dcard-title">
+                                    {{ $user->name }}
+                                    @if($user->id === auth()->id())
+                                        <span class="you-badge">You</span>
+                                    @endif
+                                </div>
+                                <div class="dcard-sub">{{ $user->email }}</div>
                             </div>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <div style="padding:16px 20px;">
-                {{ $users->withQueryString()->links() }}
+                        </div>
+                        <span class="role-badge {{ $user->role }}">{{ $user->role }}</span>
+                    </div>
+                    <dl class="dcard-meta">
+                        <div>
+                            <dt>Joined</dt>
+                            <dd>{{ $user->created_at->format('d M Y') }}</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd>
+                                @if($user->id !== auth()->id() && $canManage)
+                                    <form action="{{ route('admin.users.toggle-active', $user) }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        <button type="submit" class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" title="Click to toggle">
+                                            <span class="dot"></span>
+                                            {{ $user->is_active ? 'Active' : 'Inactive' }}
+                                        </button>
+                                    </form>
+                                @else
+                                    <span class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" style="cursor:default;">
+                                        <span class="dot"></span>{{ $user->is_active ? 'Active' : 'Inactive' }}
+                                    </span>
+                                @endif
+                            </dd>
+                        </div>
+                    </dl>
+                    @if($canManage)
+                    <div class="dcard-foot">
+                        <div class="dcard-actions">
+                            <a href="{{ route('admin.users.edit', $user) }}" class="btn-edit">Edit</a>
+                            @if($user->id !== auth()->id())
+                                <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
+                                      onsubmit="return confirm('Delete user {{ addslashes($user->name) }}? This cannot be undone.');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+                </article>
+                @endforeach
             </div>
+        <div class="infinite-sentinel" data-infinite-next="{{ $users->withQueryString()->nextPageUrl() }}"></div>
         @endif
     </div>
 

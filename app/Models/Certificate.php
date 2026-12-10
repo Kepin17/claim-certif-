@@ -78,6 +78,33 @@ class Certificate extends Model
         return $key;
     }
 
+    /**
+     * Absolute path of the generated PDF. New PDFs live on the private "local" disk
+     * (storage/app/certificates); older ones may still be on the public disk until
+     * `php artisan certificates:secure-pdfs` moves them.
+     */
+    public function pdfFullPath(): ?string
+    {
+        if (!$this->pdf_path) {
+            return null;
+        }
+        $private = storage_path('app/' . $this->pdf_path);
+        if (is_file($private)) {
+            return $private;
+        }
+        $legacy = storage_path('app/public/' . $this->pdf_path);
+        return is_file($legacy) ? $legacy : $private;
+    }
+
+    /** Delete the PDF from wherever it is stored. */
+    public function deletePdf(): void
+    {
+        if ($this->pdf_path) {
+            \Illuminate\Support\Facades\Storage::disk('local')->delete($this->pdf_path);
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($this->pdf_path);
+        }
+    }
+
     public function scopeByUniqueKey($query, $key)
     {
         return $query->where('unique_key', $key);

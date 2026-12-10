@@ -24,7 +24,7 @@ class CertificateApproved extends Mailable
 
     public function build()
     {
-        $certificatePath = storage_path('app/public/' . $this->certificate->pdf_path);
+        $certificatePath = $this->certificate->pdfFullPath();
 
         // Sanitize name for filename
         $sanitizedName = preg_replace('/[^a-zA-Z0-9-]/', '-', $this->certificate->name);

@@ -53,7 +53,7 @@ class CertificateController extends Controller
             'message'               => 'nullable|string|max:1000',
             'next_event'            => 'nullable|string|max:255',
             'proof_file'            => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'attendance_photo'      => 'nullable|string',
+            'attendance_photo'      => 'nullable|string|max:7500000', // ~5 MB image as base64
             'payment_proof'         => $event->requires_payment_proof ? 'required|file|mimes:pdf,jpg,jpeg,png|max:5120' : 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ];
 
@@ -87,6 +87,15 @@ class CertificateController extends Controller
             return back()->with('error', 'An active claim with this email already exists for this event.');
         }
 
+        // Validate the camera photo before touching storage
+        $attendanceImage = null;
+        if ($event->requires_attendance_proof && $request->filled('attendance_photo')) {
+            $attendanceImage = $this->decodeImage($request->input('attendance_photo'));
+            if (!$attendanceImage) {
+                return back()->with('error', 'Attendance photo must be a valid JPG or PNG image.')->withInput();
+            }
+        }
+
         // Handle file upload
         $proofPath = null;
         if ($request->hasFile('proof_file')) {
@@ -95,8 +104,9 @@ class CertificateController extends Controller
 
         // Handle attendance photo from camera (base64)
         $attendancePhotoPath = null;
-        if ($event->requires_attendance_proof && $request->filled('attendance_photo')) {
-            $attendancePhotoPath = $this->saveBase64Image($request->input('attendance_photo'), 'attendance-photos');
+        if ($attendanceImage) {
+            $attendancePhotoPath = 'attendance-photos/' . Str::random(32) . '.' . $attendanceImage['ext'];
+            Storage::disk('public')->put($attendancePhotoPath, $attendanceImage['data']);
         }
 
         // Handle payment proof file upload
@@ -142,18 +152,18 @@ class CertificateController extends Controller
 
         if ($request->isMethod('post')) {
             $request->validate([
-                'email' => 'required|email',
                 'event_id' => 'required|exists:events,id',
             ]);
 
-            $certificate = Certificate::where('email', $request->email)
+            // Only the signed-in account's own claims can be looked up
+            $certificate = Certificate::where('email', auth()->user()->email)
                 ->where('event_id', $request->event_id)
                 ->first();
 
             if ($certificate) {
                 return redirect()->route('certificate.status', $certificate->unique_key);
             } else {
-                return back()->with('error', 'No certificate claim found for this email and event.');
+                return back()->with('error', 'No certificate claim found for your account and this event.')->withInput();
             }
         }
 
@@ -188,9 +198,9 @@ class CertificateController extends Controller
             ->whereIn('status', ['generated', 'sent'])
             ->firstOrFail();
 
-        $filePath = storage_path('app/public/' . $certificate->pdf_path);
+        $filePath = $certificate->pdfFullPath();
 
-        if (!file_exists($filePath)) {
+        if (!$filePath || !file_exists($filePath)) {
             abort(404, 'Certificate file not found');
         }
 
@@ -215,19 +225,28 @@ class CertificateController extends Controller
         return view('certificates.verify', compact('certificate'));
     }
 
-    private function saveBase64Image(string $base64Data, string $folder): string
+    /**
+     * Decode a base64 data URL and accept it only if the bytes really are a JPEG/PNG image.
+     * Returns ['data' => bytes, 'ext' => 'jpg'|'png'] or null.
+     */
+    private function decodeImage(string $base64Data): ?array
     {
-        // Extract the actual base64 content (remove data:image/xxx;base64, prefix)
         if (str_contains($base64Data, ',')) {
-            $base64Data = explode(',', $base64Data)[1];
+            $base64Data = explode(',', $base64Data, 2)[1];
         }
 
-        $imageData = base64_decode($base64Data);
-        $filename = Str::random(20) . '.jpg';
-        $path = $folder . '/' . $filename;
+        $data = base64_decode($base64Data, true);
+        if ($data === false || strlen($data) > 5 * 1024 * 1024) {
+            return null;
+        }
 
-        Storage::disk('public')->put($path, $imageData);
+        $info = @getimagesizefromstring($data);
+        $ext = match ($info[2] ?? null) {
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG  => 'png',
+            default        => null,
+        };
 
-        return $path;
+        return $ext ? ['data' => $data, 'ext' => $ext] : null;
     }
 }

@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->trustProxies(at: '*');
+        // Only trust X-Forwarded-* from known proxies; trusting '*' lets clients spoof their IP
+        // and bypass every IP-based rate limit. Set TRUSTED_PROXIES=* only behind a proxy that
+        // overwrites those headers (e.g. Vercel).
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '127.0.0.1,::1'));
         
         $middleware->alias([
             'otp.verified' => \App\Http\Middleware\CheckOTPVerification::class,

@@ -132,7 +132,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: var(--ink);
+        background: var(--accent);
         color: #FFFFFF;
         font-family: 'Geist', sans-serif;
         font-size: 15px;
@@ -147,7 +147,7 @@
     }
 
     .submit-btn:hover {
-        background: #2A2821;
+        background: var(--accent-mid);
     }
 
     .submit-btn:active {
@@ -256,7 +256,7 @@
                         <h3 style="font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--ink);">Certificate Types</h3>
                         <p style="font-size:12px;color:var(--ink-muted);margin-top:3px;">Add participant roles (e.g. Peserta, Panitia, Pembicara). If none added, users claim a single certificate.</p>
                     </div>
-                    <button type="button" id="addTypeBtn" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--ink);color:#fff;border:none;border-radius:var(--radius-sm);font-family:'Geist',sans-serif;font-size:13px;cursor:pointer;">
+                    <button type="button" id="addTypeBtn" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background: var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:'Geist',sans-serif;font-size:13px;cursor:pointer;">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         Add Type
                     </button>

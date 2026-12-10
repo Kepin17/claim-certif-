@@ -289,18 +289,16 @@
 
                 <div class="oui-card">
                     <div class="oui-card-title">Look up your claim</div>
-                    <p class="oui-card-sub">Use the same email you submitted when claiming. We'll redirect you to the full status page if a match is found.</p>
+                    <p class="oui-card-sub">Pick the event you claimed for. We'll redirect you to the full status page if a match is found.</p>
 
                     <form action="{{ route('certificate.track') }}" method="POST">
                         @csrf
 
                         <div class="oui-field">
                             <label for="email" class="oui-label">Email address</label>
-                            <input type="email" name="email" id="email" value="{{ old('email') }}"
-                                class="oui-input"
-                                placeholder="you@email.com"
-                                required>
-                            <p class="oui-hint">Must match the email on your original claim form</p>
+                            <input type="email" id="email" value="{{ auth()->user()->email }}"
+                                class="oui-input" readonly>
+                            <p class="oui-hint">Claims are looked up for the account you're signed in with</p>
                         </div>
 
                         <div class="oui-field" style="margin-top:14px">

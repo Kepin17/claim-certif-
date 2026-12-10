@@ -61,12 +61,12 @@
     .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
 
     .btn-submit {
-        padding: 11px 28px; background: var(--ink); color: #fff;
+        padding: 11px 28px; background: var(--accent); color: #fff;
         font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;
         border: none; border-radius: var(--radius-sm); cursor: pointer;
         transition: background 0.2s;
     }
-    .btn-submit:hover { background: #2A2821; }
+    .btn-submit:hover { background: var(--accent-mid); }
 
     .btn-cancel { font-size: 14px; color: var(--ink-muted); text-decoration: none; }
     .btn-cancel:hover { color: var(--ink); }
@@ -132,6 +132,7 @@
                 <div class="form-group" style="margin-bottom:0;">
                     <label class="form-label">Role <span class="req">*</span></label>
                     <select name="role" class="form-input" required>
+                        <option value="user"       {{ old('role', 'admin') === 'user' ? 'selected' : '' }}>User (participant)</option>
                         <option value="admin"      {{ old('role', 'admin') === 'admin'      ? 'selected' : '' }}>Admin</option>
                         @if(auth()->user()->isSuperAdmin())
                         <option value="superadmin" {{ old('role') === 'superadmin'          ? 'selected' : '' }}>Superadmin</option>
