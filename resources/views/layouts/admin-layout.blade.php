@@ -233,9 +233,10 @@
             text-transform: uppercase;
             color: var(--ink-muted);
         }
-        .footer-logos { display: flex; align-items: center; gap: 16px; }
+        .footer-logos { display: flex; align-items: center; gap: 10px; }
         .footer-logos img { height: 48px; width: auto; display: block; transition: transform 0.2s; }
         .footer-logos img:hover { transform: translateY(-2px); }
+        .footer-org { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; color: var(--ink); letter-spacing: 0.02em; }
         .footer-bottom {
             padding-top: 20px;
             font-size: 12.5px;
@@ -426,10 +427,10 @@
                     </div>
                 </div>
                 <div class="footer-partners">
-                    <span class="footer-label">Supported by</span>
+                    <span class="footer-label">Created by</span>
                     <div class="footer-logos">
                         <img src="{{ asset('images/logo-hmpti.png') }}" alt="HMPTI" loading="lazy">
-                        <img src="{{ asset('images/logo-prodi.png') }}" alt="Teknik Informatika" loading="lazy">
+                        <span class="footer-org">HMPTI</span>
                     </div>
                 </div>
             </div>
