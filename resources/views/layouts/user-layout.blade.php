@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Certificate Claim System - Claim and verify your certificates easily">
     <meta name="keywords" content="certificate, verification, claim, event, training">
     <meta name="robots" content="index, follow">
@@ -135,59 +135,8 @@
             border-radius: 2px 2px 0 0;
         }
 
-        /* Hamburger button */
-        .nav-hamburger {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid rgba(0,0,0,0.08);
-            border-radius: var(--radius-sm);
-            background: transparent;
-            cursor: pointer;
-            color: var(--ink-mid);
-            transition: background 0.15s, color 0.15s;
-            flex-shrink: 0;
-        }
-
-        .nav-hamburger:hover {
-            background: rgba(0,0,0,0.04);
-            color: var(--ink);
-        }
-
-        .nav-hamburger svg {
-            transition: transform 0.2s;
-        }
-
-        .nav-hamburger.open svg.icon-menu  { display: none; }
-        .nav-hamburger.open svg.icon-close { display: block; }
-        .nav-hamburger svg.icon-close { display: none; }
-
-        /* Dark mode footer */
-        [data-theme="dark"] .footer {
-            background: #0D0D0D;
-        }
-        [data-theme="dark"] .footer-logo {
-            color: #F5F2EC;
-        }
-        [data-theme="dark"] .footer-copyright {
-            color: #8E8E93;
-        }
-        [data-theme="dark"] .footer-support {
-            color: #8E8E93;
-        }
-        [data-theme="dark"] .footer-support a {
-            color: #3478F6;
-        }
-
         /* Dark mode nav active */
         [data-theme="dark"] .nav-link.active {
-            background: rgba(52,120,246,0.15);
-            color: #3478F6;
-        }
-
-        [data-theme="dark"] .drawer-link.active {
             background: rgba(52,120,246,0.15);
             color: #3478F6;
         }
@@ -344,122 +293,9 @@
             height: 18px;
         }
 
-        /* Mobile drawer */
-        .nav-drawer {
-            display: none;
-            flex-direction: column;
-            background: var(--card);
-            border-top: 1px solid rgba(0,0,0,0.06);
-            padding: 12px 20px 20px;
-            gap: 2px;
-            /* slide-down animation */
-            animation: slideDown 0.2s ease;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-8px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .nav-drawer.open {
-            display: flex;
-        }
-
-        .drawer-link {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--ink-muted);
-            text-decoration: none;
-            padding: 11px 14px;
-            border-radius: var(--radius-md);
-            transition: color 0.15s, background 0.15s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .drawer-link:hover {
-            color: var(--ink);
-            background: rgba(0,0,0,0.04);
-        }
-
-        .drawer-link.active {
-            color: var(--accent);
-            background: var(--accent-lt);
-        }
-
-        .drawer-link svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-            opacity: 0.6;
-        }
-
-        .drawer-link.active svg {
-            opacity: 1;
-        }
-
-        .drawer-divider {
-            height: 1px;
-            background: rgba(0,0,0,0.06);
-            margin: 8px 0;
-        }
-
         /* Content grow */
         .content-wrap {
             flex: 1;
-        }
-
-        /* ── FOOTER ── */
-        .footer {
-            background: var(--ink);
-            padding: 32px 24px;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .footer-logo {
-            font-family: 'Fraunces', serif;
-            font-size: 15px;
-            font-weight: 500;
-            color: rgba(255,255,255,0.7);
-            letter-spacing: -0.01em;
-        }
-
-        .footer-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .footer-copyright {
-            font-size: 12px;
-            color: rgba(255,255,255,0.35);
-        }
-
-        .footer-support {
-            font-size: 12px;
-            color: rgba(255,255,255,0.4);
-        }
-
-        .footer-support a {
-            color: #60A5FA;
-            text-decoration: none;
-            font-weight: 500;
-            transition: opacity 0.15s;
-        }
-
-        .footer-support a:hover {
-            opacity: 0.75;
         }
 
         /* ── RESPONSIVE ── */
@@ -469,29 +305,10 @@
                 height: 56px;
             }
 
-            .nav-links {
-                display: none; /* replaced by drawer */
-            }
-
-            .nav-hamburger {
-                display: flex;
-            }
-
-
-            .footer {
-                padding: 24px 20px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-
-            .footer-right {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
+            .nav-links,
+            .user-dropdown,
+            .login-btn {
+                display: none; /* covered by bottom nav */
             }
         }
 
@@ -500,6 +317,185 @@
                 display: none; /* icon only on very small screens */
             }
         }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--card);
+            border-top: 1px solid rgba(0,0,0,0.06);
+            padding: 40px 24px 28px;
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .footer-brand { display: flex; align-items: center; gap: 14px; }
+        .footer-brand img { width: 44px; height: 44px; object-fit: contain; }
+        .footer-title {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+        .footer-tagline { margin-top: 2px; font-size: 13px; color: var(--ink-muted); }
+        .footer-partners { display: flex; align-items: center; gap: 18px; }
+        .footer-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+        .footer-logos { display: flex; align-items: center; gap: 16px; }
+        .footer-logos img { height: 48px; width: auto; display: block; transition: transform 0.2s; }
+        .footer-logos img:hover { transform: translateY(-2px); }
+        .footer-bottom {
+            padding-top: 20px;
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+        [data-theme="dark"] .footer,
+        [data-theme="dark"] .footer-top { border-color: rgba(255,255,255,0.08); }
+
+        @media (max-width: 768px) {
+            .footer { padding: 32px 20px 24px; }
+            .footer-top { flex-direction: column; align-items: flex-start; gap: 24px; }
+            .footer-partners { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+
+        /* ── MOBILE BOTTOM NAV ── */
+        .bottom-nav, .bn-sheet, .bn-backdrop { display: none; }
+
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                bottom: calc(12px + env(safe-area-inset-bottom));
+                z-index: 250;
+                gap: 4px;
+                padding: 6px;
+                background: color-mix(in srgb, var(--card) 86%, transparent);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
+                backdrop-filter: blur(18px) saturate(180%);
+                border: 1px solid rgba(0,0,0,0.06);
+                border-radius: 22px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.05);
+                transition: transform 0.4s cubic-bezier(0.32,0.72,0,1), opacity 0.3s;
+            }
+            .bottom-nav.hide { transform: translateY(calc(100% + 28px)); opacity: 0; }
+
+            .footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+
+        }
+
+        .bn-item {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 8px 2px 7px;
+            border: none;
+            border-radius: 16px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--ink-muted);
+            text-decoration: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.25s, background-color 0.25s, transform 0.15s;
+        }
+        .bn-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .bn-item svg { width: 22px; height: 22px; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+        .bn-item:active { transform: scale(0.92); }
+        .bn-item.active { color: var(--accent); background: var(--accent-lt); }
+        .bn-item.active svg { transform: translateY(-1px) scale(1.08); }
+
+        @media (max-width: 768px) {
+            .bn-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 290;
+                background: rgba(0,0,0,0.35);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s;
+            }
+            .bn-sheet {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 300;
+                padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+                background: var(--card);
+                border-radius: 24px 24px 0 0;
+                box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+                transform: translateY(100%);
+                visibility: hidden;
+                transition: transform 0.45s cubic-bezier(0.32,0.72,0,1), visibility 0s 0.45s;
+            }
+            body.sheet-open .bn-backdrop { opacity: 1; pointer-events: auto; }
+            body.sheet-open .bn-sheet { transform: translateY(0); visibility: visible; transition-delay: 0s; }
+        }
+        .bn-sheet-user { padding: 2px 14px 10px; font-size: 13px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bn-handle { width: 40px; height: 4px; border-radius: 4px; background: var(--ink-faint); margin: 0 auto 10px; }
+        .bn-sheet-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 14px;
+            border: none;
+            border-radius: 14px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink-mid);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .bn-sheet-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .bn-sheet-link:active { background: rgba(0,0,0,0.05); }
+        .bn-sheet-link.active { color: var(--accent); background: var(--accent-lt); }
+        .bn-sheet-link.danger { color: var(--danger); }
+        .bn-sheet-search {
+            width: 100%;
+            margin-bottom: 6px;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--ink);
+            background: rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 14px;
+            outline: none;
+        }
+        .bn-sheet-search:focus { border-color: var(--accent); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bottom-nav, .bn-item, .bn-item svg, .bn-sheet, .bn-backdrop { transition: none; }
+        }
+        [data-theme="dark"] .bottom-nav { border-color: rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
     </style>
 </head>
 <body>
@@ -592,90 +588,10 @@
                 </a>
                 @endif
 
-                <!-- Hamburger (mobile) -->
-                <button class="nav-hamburger" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-                    <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <line x1="3" y1="6"  x2="21" y2="6"/>
-                        <line x1="3" y1="12" x2="21" y2="12"/>
-                        <line x1="3" y1="18" x2="21" y2="18"/>
-                    </svg>
-                    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <line x1="18" y1="6" x2="6" y2="18"/>
-                        <line x1="6"  y1="6" x2="18" y2="18"/>
-                    </svg>
-                </button>
             </div>
 
         </div>
 
-        <!-- Mobile drawer -->
-        <div class="nav-drawer" id="navDrawer" role="menu">
-            <a href="{{ route('certificate.index') }}"
-               class="drawer-link {{ request()->routeIs('certificate.index') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                Events
-            </a>
-            <a href="{{ route('certificate.track') }}"
-               class="drawer-link {{ request()->routeIs('certificate.track') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/>
-                </svg>
-                Track Status
-            </a>
-            @if(auth()->check())
-            <div class="drawer-divider"></div>
-            <a href="{{ route('user.profile') }}"
-               class="drawer-link {{ request()->routeIs('user.profile') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
-                My Profile
-            </a>
-            <a href="{{ route('certificate.participant-dashboard') }}"
-               class="drawer-link {{ request()->routeIs('certificate.participant-dashboard') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-                </svg>
-                My Certificates
-            </a>
-            <form method="POST" action="{{ route('logout') }}" style="margin:0;" role="menuitem">
-                @csrf
-                <button type="submit" class="drawer-link" style="width:100%;border:none;background:none;cursor:pointer;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke_linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
-                    </svg>
-                    Logout
-                </button>
-            </form>
-            @else
-            <div class="drawer-divider"></div>
-            <a href="{{ route('login') }}"
-               class="drawer-link {{ request()->routeIs('login') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke_linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
-                Login
-            </a>
-            @endif
-            @if(auth()->check() && (auth()->user()->role === 'admin' || auth()->user()->role === 'superadmin'))
-            <div class="drawer-divider"></div>
-            <a href="{{ route('admin.dashboard') }}"
-               class="drawer-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
-               role="menuitem">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke_linecap="round" stroke_linejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-                </svg>
-                Admin
-            </a>
-            @endif
-        </div>
     </nav>
 
     <!-- Content -->
@@ -686,15 +602,95 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-logo">Certificate Claim</div>
-            <div class="footer-right">
-                <span class="footer-copyright">© {{ date('Y') }} Certificate Claim System</span>
-                <span class="footer-support">Support by <a href="https://kevienstudio.my.id" target="_blank">kevienstudio.my.id</a></span>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="https://r2.fivemanage.com/eMY1LhlRUcWrX4POpj5V0/kepin/logo_certif.png" alt="Certificate Claim">
+                    <div>
+                        <div class="footer-title">Certificate Claim</div>
+                        <div class="footer-tagline">Claim and verify your event certificates.</div>
+                    </div>
+                </div>
+                <div class="footer-partners">
+                    <span class="footer-label">Supported by</span>
+                    <div class="footer-logos">
+                        <img src="{{ asset('images/logo-hmpti.png') }}" alt="HMPTI" loading="lazy">
+                        <img src="{{ asset('images/logo-prodi.png') }}" alt="Teknik Informatika" loading="lazy">
+                    </div>
+                </div>
             </div>
+            <div class="footer-bottom">© {{ date('Y') }} Certificate Claim System. All rights reserved.</div>
         </div>
     </footer>
 
+    <!-- Mobile bottom nav -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+        <a href="{{ route('certificate.index') }}" class="bn-item {{ request()->routeIs('certificate.index') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Events</span>
+        </a>
+        <a href="{{ route('certificate.track') }}" class="bn-item {{ request()->routeIs('certificate.track') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Track</span>
+        </a>
+        @auth
+        <a href="{{ route('certificate.participant-dashboard') }}" class="bn-item {{ request()->routeIs('certificate.participant-dashboard') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Certificates</span>
+        </a>
+        <button type="button" class="bn-item {{ request()->routeIs('user.profile', 'admin.*') ? 'active' : '' }}" id="bnMore" aria-expanded="false" aria-controls="bnSheet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Account</span>
+        </button>
+        @else
+        <a href="{{ route('login') }}" class="bn-item {{ request()->routeIs('login') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Login</span>
+        </a>
+        @endauth
+    </nav>
+
+    @auth
+    <div class="bn-backdrop" id="bnBackdrop"></div>
+    <div class="bn-sheet" id="bnSheet" role="dialog" aria-label="Account menu">
+        <div class="bn-handle"></div>
+        <div class="bn-sheet-user">{{ auth()->user()->name ?? auth()->user()->email }}</div>
+        <a href="{{ route('user.profile') }}" class="bn-sheet-link {{ request()->routeIs('user.profile') ? 'active' : '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+        @if(in_array(auth()->user()->role, ['admin', 'superadmin']))
+        <a href="{{ route('admin.dashboard') }}" class="bn-sheet-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Admin Dashboard</a>
+        @endif
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="bn-sheet-link danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</button>
+        </form>
+    </div>
+    @endauth
+
     @stack('scripts')
+
+    <script>
+        // Bottom nav: hide on scroll down, show on scroll up
+        (() => {
+            const bn = document.getElementById('bottomNav');
+            if (!bn) return;
+            let lastY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                if (Math.abs(y - lastY) < 6) return;
+                bn.classList.toggle('hide', y > lastY && y > 80 && !document.body.classList.contains('sheet-open'));
+                lastY = y;
+            }, { passive: true });
+        })();
+    </script>
+
+    <script>
+        // Bottom sheet (More / Account)
+        (() => {
+            const btn = document.getElementById('bnMore');
+            if (!btn) return;
+            const setOpen = (open) => {
+                document.body.classList.toggle('sheet-open', open);
+                btn.setAttribute('aria-expanded', open);
+            };
+            btn.addEventListener('click', () => setOpen(!document.body.classList.contains('sheet-open')));
+            document.getElementById('bnBackdrop').addEventListener('click', () => setOpen(false));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+        })();
+    </script>
 
     <script>
         // Theme toggle
@@ -736,33 +732,6 @@
             }
         });
 
-        // Navigation
-        const toggle  = document.getElementById('navToggle');
-        const drawer  = document.getElementById('navDrawer');
-
-        toggle.addEventListener('click', () => {
-            const isOpen = drawer.classList.toggle('open');
-            toggle.classList.toggle('open', isOpen);
-            toggle.setAttribute('aria-expanded', isOpen);
-        });
-
-        // Close drawer when a link is tapped
-        drawer.querySelectorAll('.drawer-link').forEach(link => {
-            link.addEventListener('click', () => {
-                drawer.classList.remove('open');
-                toggle.classList.remove('open');
-                toggle.setAttribute('aria-expanded', false);
-            });
-        });
-
-        // Close drawer on outside click
-        document.addEventListener('click', (e) => {
-            if (!toggle.contains(e.target) && !drawer.contains(e.target)) {
-                drawer.classList.remove('open');
-                toggle.classList.remove('open');
-                toggle.setAttribute('aria-expanded', false);
-            }
-        });
     </script>
 
 </body>
