@@ -3,6 +3,7 @@
 @section('title', 'My Certificates')
 
 @push('scripts')
+@include('certificates.partials.clean-skin')
 <style>
     /* ── ONE UI 8.5 – My Certificates ── */
     .oui-page {

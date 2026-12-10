@@ -335,7 +335,10 @@ class AuthController extends Controller
     public function showUserProfile()
     {
         $user = Auth::user();
-        return view('auth.user-profile', compact('user'));
+        $stats = \App\Models\Certificate::where('email', $user->email)
+            ->selectRaw("count(*) as total, sum(case when status = 'generated' then 1 else 0 end) as issued, sum(case when status in ('pending', 'approved') then 1 else 0 end) as in_review")
+            ->first();
+        return view('auth.user-profile', compact('user', 'stats'));
     }
 
     public function updateUserProfile(Request $request)

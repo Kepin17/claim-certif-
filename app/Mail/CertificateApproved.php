@@ -32,10 +32,10 @@ class CertificateApproved extends Mailable
 
         // Dynamic subject based on award type
         $subject = match($this->awardType) {
-            'juara1' => '🥇 Selamat! Anda Meraih Juara 1 – ' . $this->certificate->event,
-            'juara2' => '🥈 Selamat! Anda Meraih Juara 2 – ' . $this->certificate->event,
-            'juara3' => '🥉 Selamat! Anda Meraih Juara 3 – ' . $this->certificate->event,
-            default  => '📜 Sertifikat Partisipasi Anda Telah Diterbitkan – ' . $this->certificate->event,
+            'juara1' => 'Sertifikat Juara 1 – ' . $this->certificate->event,
+            'juara2' => 'Sertifikat Juara 2 – ' . $this->certificate->event,
+            'juara3' => 'Sertifikat Juara 3 – ' . $this->certificate->event,
+            default  => 'Sertifikat Partisipasi – ' . $this->certificate->event,
         };
 
         $viewData = [

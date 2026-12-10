@@ -3,6 +3,7 @@
 @section('title', 'Verify OTP')
 
 @section('content')
+@include('partials.auth-motion')
 <style>
     .otp-hero {
         background: linear-gradient(135deg, #3478F6 0%, #1A54C4 100%);
@@ -109,32 +110,6 @@
         color: var(--ink-muted);
         margin-bottom: 10px;
     }
-    .otp-digits-input {
-        width: 100%;
-        text-align: center;
-        font-size: 32px;
-        letter-spacing: 14px;
-        font-weight: 800;
-        font-family: 'Geist', sans-serif;
-        color: var(--ink);
-        background: var(--surface);
-        border: 2px solid transparent;
-        border-radius: 16px;
-        padding: 20px 14px;
-        outline: none;
-        box-sizing: border-box;
-        transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
-        caret-color: #3478F6;
-    }
-    .otp-digits-input:focus {
-        background: var(--card);
-        border-color: #3478F6;
-        box-shadow: 0 0 0 4px rgba(52,120,246,0.14);
-    }
-    .otp-digits-input::placeholder {
-        color: rgba(0,0,0,0.15);
-        letter-spacing: 10px;
-    }
 
     /* Timer */
     .otp-timer {
@@ -146,28 +121,6 @@
     .otp-timer span { color: #3478F6; font-weight: 600; }
 
     /* Submit */
-    .otp-btn {
-        width: 100%;
-        height: 50px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #3478F6;
-        color: #fff;
-        border: none;
-        border-radius: 14px;
-        font-size: 15px;
-        font-weight: 700;
-        font-family: inherit;
-        cursor: pointer;
-        transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
-        box-shadow: 0 3px 14px rgba(52,120,246,0.35);
-        margin-top: 18px;
-    }
-    .otp-btn:hover { background: #2563EB; }
-    .otp-btn:active { transform: scale(0.98); }
-    .otp-btn svg { width: 18px; height: 18px; }
 
     /* Resend */
     .otp-resend {
@@ -198,7 +151,6 @@
         .otp-hero-title { font-size: 26px; }
         .otp-wrap { margin-top: -32px; }
         .otp-card { padding: 26px 20px; }
-        .otp-digits-input { font-size: 26px; letter-spacing: 10px; }
     }
 </style>
 
@@ -251,28 +203,9 @@
         <form action="{{ route('otp.verify.post') }}" method="POST">
             @csrf
 
-            <label for="otp" class="otp-input-label">Verification Code</label>
-            <input
-                type="text"
-                name="otp"
-                id="otp"
-                class="otp-digits-input"
-                placeholder="••••••"
-                maxlength="6"
-                pattern="[0-9]{6}"
-                inputmode="numeric"
-                autocomplete="one-time-code"
-                required
-                autofocus
-            >
+            <label class="otp-input-label">Verification Code</label>
+            @include('partials.otp-boxes')
             <p class="otp-timer">Code expires in <span id="countdown">{{ $secondsLeft > 0 ? sprintf('%02d:%02d', intdiv($secondsLeft, 60), $secondsLeft % 60) : 'Expired' }}</span></p>
-
-            <button type="submit" class="otp-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                Verify & Continue
-            </button>
         </form>
 
         <div class="otp-resend">
@@ -299,9 +232,6 @@
 
 <script>
     // Auto format OTP input (digits only)
-    document.getElementById('otp').addEventListener('input', function() {
-        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
-    });
 
     // Resend cooldown countdown
     @if($resendSeconds > 0)

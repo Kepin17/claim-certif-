@@ -3,6 +3,7 @@
 @section('title', 'Forgot Password')
 
 @section('content')
+@include('partials.auth-motion')
 <style>
     .auth-hero {
         background: linear-gradient(135deg, #3478F6 0%, #1A54C4 100%);

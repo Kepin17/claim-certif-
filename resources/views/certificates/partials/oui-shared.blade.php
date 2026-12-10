@@ -868,3 +868,4 @@
         color: #8E8E93;
     }
 </style>
+@include('certificates.partials.clean-skin')

@@ -304,7 +304,7 @@ class CertificateAdminController extends Controller
                 'approved_by'        => Auth::user()->name,
                 'approved_at'        => now(),
             ]);
-            \App\Jobs\GenerateCertificate::dispatch($locked->fresh());
+            \App\Jobs\GenerateCertificate::dispatch($locked->id);
             AdminActivityLog::record('bulk_approved', $locked);
             $count++;
         }
