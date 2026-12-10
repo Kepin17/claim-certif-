@@ -39,7 +39,7 @@
     /* Alert */
     .alert-success {
         background: var(--accent-lt);
-        border: 1px solid rgba(45,80,22,0.2);
+        border: 1px solid rgba(52,120,246,0.2);
         border-left: 3px solid var(--accent);
         border-radius: var(--radius-md);
         padding: 14px 18px;
@@ -171,7 +171,7 @@
     .status-active {
         background: var(--accent-lt);
         color: var(--accent);
-        border: 1px solid rgba(45,80,22,0.15);
+        border: 1px solid rgba(52,120,246,0.15);
     }
 
     .status-inactive {
@@ -249,12 +249,6 @@
         <h1 class="page-title">Manage Events</h1>
         <a href="{{ route('admin.dashboard') }}" class="back-link">Back to Dashboard</a>
     </div>
-
-    @if (session('success'))
-        <div class="alert-success">
-            <p>{{ session('success') }}</p>
-        </div>
-    @endif
 
     <div style="display: flex; gap: 12px; margin-bottom: 24px;">
         <a href="{{ route('admin.events.create') }}" class="create-btn" style="margin-bottom: 0;">

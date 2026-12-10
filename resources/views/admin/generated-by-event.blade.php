@@ -107,7 +107,7 @@
     .search-input:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(45,80,22,0.1);
+        box-shadow: 0 0 0 3px rgba(52,120,246,0.1);
     }
 
     /* Export Toolbar */
@@ -176,7 +176,7 @@
     .status-sent {
         background: var(--accent-lt);
         color: var(--accent);
-        border: 1px solid rgba(45,80,22,0.15);
+        border: 1px solid rgba(52,120,246,0.15);
     }
 
     .card-meta {
@@ -313,7 +313,7 @@
     <!-- Quick Generate Form -->
     <div style="background: var(--card); border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;">
         <h3 style="font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; color: var(--ink); margin-bottom: 16px;">Quick Generate Certificate</h3>
-        <form action="{{ route('admin.quick-generate', $event->id) }}" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end;">
+        <form action="{{ route('admin.quick-generate', $event->id) }}" method="POST" data-progress="Generating certificate" data-progress-steps="Creating claim…|Assigning certificate number…|Rendering certificate…|Finishing up…" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end;">
             @csrf
             <div>
                 <label style="display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Name</label>
@@ -381,7 +381,7 @@
                             </svg>
                             View Details
                         </a>
-                        <form action="{{ route('admin.regenerate', $certificate->id) }}" method="POST" class="action-form">
+                        <form action="{{ route('admin.regenerate', $certificate->id) }}" method="POST" class="action-form" data-progress="Regenerating certificate" data-progress-steps="Rendering certificate…|Uploading file…|Finishing up…">
                             @csrf
                             <button type="submit">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke_linejoin="round" style="vertical-align: middle; margin-right: 6px;">
@@ -390,7 +390,7 @@
                                 Regenerate
                             </button>
                         </form>
-                        <form action="{{ route('admin.resend-email', $certificate->id) }}" method="POST" class="action-form">
+                        <form action="{{ route('admin.resend-email', $certificate->id) }}" method="POST" class="action-form" data-progress="Resending email" data-progress-steps="Preparing email…|Sending…">
                             @csrf
                             <button type="submit">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke_linejoin="round" style="vertical-align: middle; margin-right: 6px;">

@@ -30,7 +30,7 @@
         padding: 14px 18px; border-radius: var(--radius-sm);
         font-size: 14px; margin-bottom: 20px;
     }
-    .alert-success { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(45,80,22,0.15); }
+    .alert-success { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(52,120,246,0.15); }
     .alert-error   { background: var(--danger-lt); color: var(--danger); border: 1px solid rgba(140,44,26,0.15); }
 
     /* Filters */
@@ -44,7 +44,7 @@
         background: var(--card); border: 1px solid rgba(0,0,0,0.1);
         border-radius: var(--radius-sm);
     }
-    .filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,80,22,0.08); }
+    .filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,120,246,0.08); }
 
     .filter-select {
         padding: 9px 14px; font-family: 'Geist', sans-serif; font-size: 13px;
@@ -116,7 +116,7 @@
     .btn-edit {
         font-size: 12px; font-weight: 500; color: var(--accent);
         text-decoration: none; padding: 5px 12px;
-        border: 1px solid rgba(45,80,22,0.2); border-radius: 6px;
+        border: 1px solid rgba(52,120,246,0.2); border-radius: 6px;
         transition: background 0.15s;
     }
     .btn-edit:hover { background: var(--accent-lt); }
@@ -156,12 +156,7 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="alert alert-error">{{ session('error') }}</div>
-    @endif
+
 
     <form method="GET" action="{{ route('admin.users.index') }}" class="filters">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or email…" class="filter-input">
@@ -198,6 +193,7 @@
                 </thead>
                 <tbody>
                     @foreach($users as $user)
+                    @php $canManage = auth()->user()->isSuperAdmin() || !$user->isSuperAdmin(); @endphp
                     <tr>
                         <td>
                             <span class="user-avatar">{{ mb_substr($user->name, 0, 1) }}</span>
@@ -210,7 +206,7 @@
                         <td><span class="role-badge {{ $user->role }}">{{ $user->role }}</span></td>
                         <td style="font-size:13px;">{{ $user->created_at->format('d M Y') }}</td>
                         <td>
-                            @if($user->id !== auth()->id())
+                            @if($user->id !== auth()->id() && $canManage)
                                 <form action="{{ route('admin.users.toggle-active', $user) }}" method="POST" style="display:inline;">
                                     @csrf
                                     <button type="submit" class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" title="Click to toggle">
@@ -219,15 +215,17 @@
                                     </button>
                                 </form>
                             @else
-                                <span class="status-pill active" style="cursor:default;">
-                                    <span class="dot"></span>Active
+                                <span class="status-pill {{ $user->is_active ? 'active' : 'inactive' }}" style="cursor:default;">
+                                    <span class="dot"></span>{{ $user->is_active ? 'Active' : 'Inactive' }}
                                 </span>
                             @endif
                         </td>
                         <td>
                             <div class="actions">
+                                @if($canManage)
                                 <a href="{{ route('admin.users.edit', $user) }}" class="btn-edit">Edit</a>
-                                @if($user->id !== auth()->id())
+                                @endif
+                                @if($user->id !== auth()->id() && $canManage)
                                     <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
                                           onsubmit="return confirm('Delete user {{ addslashes($user->name) }}? This cannot be undone.');">
                                         @csrf

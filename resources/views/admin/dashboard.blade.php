@@ -282,7 +282,7 @@
         text-decoration: none;
         font-weight: 500;
         padding: 5px 12px;
-        border: 1px solid rgba(45,80,22,0.2);
+        border: 1px solid rgba(52,120,246,0.2);
         border-radius: 6px;
         transition: background 0.15s;
         white-space: nowrap;
@@ -393,15 +393,52 @@
     }
 
     @media (max-width: 768px) {
-        .dash { padding: 28px 20px 60px; }
-        .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        .bottom-grid { grid-template-columns: 1fr; }
+        .dash { padding: 24px 16px 40px; }
+
+        .dash-header { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 24px; }
         .dash-greeting { font-size: 24px; }
+        .dash-date { order: -1; text-align: left; display: flex; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+        .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .stat-card { padding: 16px; border-radius: var(--radius-md); }
+        .stat-card.total { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+        .stat-card.total .stat-top { margin-bottom: 0; order: -1; }
+        .stat-card.total .stat-arrow { display: none; }
+        .stat-top { margin-bottom: 12px; }
+        .stat-icon { width: 34px; height: 34px; }
+        .stat-num { font-size: 28px; }
+        .stat-label { font-size: 11px; }
+
+        .overview-bar { padding: 18px 16px; margin-bottom: 20px; border-radius: var(--radius-md); }
+        .overview-legend { gap: 12px; }
+
+        .bottom-grid { grid-template-columns: 1fr; gap: 16px; }
+        .panel { border-radius: var(--radius-md); }
+        .panel-head { padding: 16px 16px 12px; }
+        .pending-item { padding: 12px 16px; gap: 12px; }
+        .pending-time { display: none; }
+        .log-item { padding: 12px 16px; }
+
+        .quick-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+        .qa-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: var(--radius-md); }
+        .qa-icon { width: 34px; height: 34px; }
+        .qa-label { font-size: 13px; }
+        .qa-sub { font-size: 11px; }
     }
 
-    @media (max-width: 480px) {
-        .stats-grid { grid-template-columns: 1fr 1fr; }
-        .stat-num { font-size: 30px; }
+    /* Dark mode edges */
+    [data-theme="dark"] .stat-card,
+    [data-theme="dark"] .overview-bar,
+    [data-theme="dark"] .panel,
+    [data-theme="dark"] .qa-card { border-color: rgba(255,255,255,0.08); }
+    [data-theme="dark"] .panel-head,
+    [data-theme="dark"] .pending-item,
+    [data-theme="dark"] .log-item { border-color: rgba(255,255,255,0.05); }
+
+    /* No hover lift on touch screens; give press feedback instead */
+    @media (hover: none) {
+        .stat-card:hover, .qa-card:hover { transform: none; box-shadow: none; }
+        .stat-card:active, .qa-card:active { transform: scale(0.97); }
     }
 </style>
 
@@ -603,16 +640,7 @@
             </div>
         </a>
         <a href="{{ route('admin.activity-log') }}" class="qa-card">
-            <div class="qa-icon" style="background:rgba(45,80,22,0.1);color:var(--accent);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="12" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <div>
-                <div class="qa-label">Activity Log</div>
-                <div class="qa-sub">Audit trail</div>
-            </div>
-        </a>
-
-            <div class="qa-icon" style="background:rgba(45,80,22,0.1);color:var(--accent);">
+            <div class="qa-icon" style="background:rgba(52,120,246,0.1);color:var(--accent);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="12" y1="17" x2="8" y2="17"/></svg>
             </div>
             <div>

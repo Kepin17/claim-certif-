@@ -425,14 +425,14 @@
         </div>
 
         <!-- Bulk action sticky bar -->
-        <form id="bulkApproveForm" action="{{ route('admin.bulk-approve') }}" method="POST" style="display:none;">
+        <form id="bulkApproveForm" action="{{ route('admin.bulk-approve') }}" method="POST" style="display:none;" data-progress="Approving claims" data-progress-steps="Validating claims…|Assigning certificate numbers…|Queueing certificate generation…|Finishing up…">
             @csrf
             <div id="bulkApproveIds"></div>
         </form>
         <div id="bulkRejectModal" class="modal-overlay">
             <div class="modal">
                 <h3 class="modal-title">Bulk Reject Claims</h3>
-                <form action="{{ route('admin.bulk-reject') }}" method="POST" id="bulkRejectForm">
+                <form action="{{ route('admin.bulk-reject') }}" method="POST" id="bulkRejectForm" data-progress="Rejecting claims" data-progress-steps="Validating claims…|Saving rejection reason…|Sending notification emails…|Finishing up…">
                     @csrf
                     <div id="bulkRejectIds"></div>
                     <label style="font-size:13px;font-weight:500;color:var(--ink-mid);display:block;margin-bottom:8px;">Rejection Reason</label>
@@ -512,7 +512,9 @@ function submitBulkApprove() {
         inp.type = 'hidden'; inp.name = 'ids[]'; inp.value = id;
         container.appendChild(inp);
     });
-    document.getElementById('bulkApproveForm').submit();
+    const form = document.getElementById('bulkApproveForm');
+    form.dataset.progress = 'Approving ' + ids.length + ' claim' + (ids.length > 1 ? 's' : '');
+    form.requestSubmit(); // fires the submit event so the progress overlay shows
 }
 
 function openBulkReject() {
@@ -525,6 +527,7 @@ function openBulkReject() {
         inp.type = 'hidden'; inp.name = 'ids[]'; inp.value = id;
         container.appendChild(inp);
     });
+    document.getElementById('bulkRejectForm').dataset.progress = 'Rejecting ' + ids.length + ' claim' + (ids.length > 1 ? 's' : '');
     document.getElementById('bulkRejectModal').classList.add('visible');
 }
 </script>

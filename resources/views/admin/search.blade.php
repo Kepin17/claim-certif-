@@ -20,7 +20,7 @@
         transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,80,22,0.1); }
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,120,246,0.1); }
 
     .search-btn {
         padding: 14px 24px; background: var(--ink); color: #fff;

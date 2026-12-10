@@ -34,6 +34,21 @@ class UserController extends Controller
         return view('admin.users.index', compact('users'));
     }
 
+    /**
+     * Only a superadmin may create, edit or remove superadmin accounts.
+     */
+    private function guardSuperadmin(User $user): void
+    {
+        if ($user->isSuperAdmin() && !auth()->user()->isSuperAdmin()) {
+            abort(403, 'Only a superadmin can manage superadmin accounts.');
+        }
+    }
+
+    private function allowedRoles(): string
+    {
+        return auth()->user()->isSuperAdmin() ? 'admin,superadmin' : 'admin';
+    }
+
     public function create()
     {
         return view('admin.users.create');
@@ -45,7 +60,7 @@ class UserController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|max:255|unique:users,email',
             'password' => ['required', 'confirmed', Password::min(8)],
-            'role'     => 'required|in:admin,superadmin',
+            'role'     => 'required|in:' . $this->allowedRoles(),
             'is_active'=> 'boolean',
         ]);
 
@@ -63,16 +78,20 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        $this->guardSuperadmin($user);
+
         return view('admin.users.edit', compact('user'));
     }
 
     public function update(Request $request, User $user)
     {
+        $this->guardSuperadmin($user);
+
         $validated = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|max:255|unique:users,email,' . $user->id,
             'password' => ['nullable', 'confirmed', Password::min(8)],
-            'role'     => 'required|in:admin,superadmin',
+            'role'     => 'required|in:' . $this->allowedRoles(),
             'is_active'=> 'boolean',
         ]);
 
@@ -95,6 +114,8 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        $this->guardSuperadmin($user);
+
         if ($user->id === auth()->id()) {
             return redirect()->route('admin.users.index')
                 ->with('error', 'You cannot delete your own account.');
@@ -108,6 +129,8 @@ class UserController extends Controller
 
     public function toggleActive(User $user)
     {
+        $this->guardSuperadmin($user);
+
         if ($user->id === auth()->id()) {
             return redirect()->route('admin.users.index')
                 ->with('error', 'You cannot deactivate your own account.');

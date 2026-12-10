@@ -30,7 +30,7 @@
         border-radius: var(--radius-sm); box-sizing: border-box;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,80,22,0.1); background: var(--card); }
+    .form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,120,246,0.1); background: var(--card); }
 
     .form-hint { font-size: 12px; color: var(--ink-muted); margin-top: 5px; }
 
@@ -133,7 +133,9 @@
                     <label class="form-label">Role <span class="req">*</span></label>
                     <select name="role" class="form-input" required>
                         <option value="admin"      {{ old('role', 'admin') === 'admin'      ? 'selected' : '' }}>Admin</option>
+                        @if(auth()->user()->isSuperAdmin())
                         <option value="superadmin" {{ old('role') === 'superadmin'          ? 'selected' : '' }}>Superadmin</option>
+                        @endif
                     </select>
                 </div>
                 <div class="form-group" style="margin-bottom:0;">

@@ -77,7 +77,7 @@
         border-radius: 100px;
         background: var(--accent-lt);
         color: var(--accent);
-        border: 1px solid rgba(45,80,22,0.15);
+        border: 1px solid rgba(52,120,246,0.15);
     }
 
     .card-meta {
@@ -236,7 +236,7 @@
                             View Details
                         </a>
                         @if($certificate->status === 'generated')
-                            <form action="{{ route('admin.regenerate', $certificate->id) }}" method="POST" class="action-form">
+                            <form action="{{ route('admin.regenerate', $certificate->id) }}" method="POST" class="action-form" data-progress="Regenerating certificate" data-progress-steps="Rendering certificate…|Uploading file…|Finishing up…">
                                 @csrf
                                 <button type="submit">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;">

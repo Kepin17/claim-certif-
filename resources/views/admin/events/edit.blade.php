@@ -75,7 +75,7 @@
     .form-input:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(45,80,22,0.1);
+        box-shadow: 0 0 0 3px rgba(52,120,246,0.1);
     }
 
     textarea.form-input {
@@ -127,8 +127,8 @@
 
     /* Template Info */
     .template-info {
-        background: rgba(45,80,22,0.05);
-        border: 1px solid rgba(45,80,22,0.15);
+        background: rgba(52,120,246,0.05);
+        border: 1px solid rgba(52,120,246,0.15);
         border-radius: var(--radius-md);
         padding: 12px 16px;
         margin-bottom: 12px;
@@ -440,7 +440,7 @@
                 .toggle-slider::before { content: ''; position: absolute; height: 22px; width: 22px; left: 2px; bottom: 2px; background: white; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
                 .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
                 .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
-                .toggle-switch input:focus + .toggle-slider { box-shadow: 0 0 0 3px rgba(45,80,22,0.1); }
+                .toggle-switch input:focus + .toggle-slider { box-shadow: 0 0 0 3px rgba(52,120,246,0.1); }
             </style>
 
             <div class="toggle-row">

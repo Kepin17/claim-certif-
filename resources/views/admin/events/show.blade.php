@@ -51,7 +51,7 @@
         align-items: flex-start;
         gap: 10px;
     }
-    .alert-success { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(45,80,22,0.15); }
+    .alert-success { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(52,120,246,0.15); }
     .alert-error   { background: var(--danger-lt); color: var(--danger); border: 1px solid rgba(140,44,26,0.15); }
 
     /* ─── Card ─── */
@@ -117,7 +117,7 @@
         padding: 4px 12px;
         border-radius: 100px;
     }
-    .status-active   { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(45,80,22,0.15); }
+    .status-active   { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(52,120,246,0.15); }
     .status-inactive { background: var(--danger-lt); color: var(--danger); border: 1px solid rgba(140,44,26,0.15); }
 
     /* ─── Action buttons ─── */
@@ -195,7 +195,7 @@
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(45,80,22,0.1);
+        box-shadow: 0 0 0 3px rgba(52,120,246,0.1);
     }
     .form-textarea {
         resize: vertical;
@@ -370,7 +370,7 @@
     /* ─── Info Note ─── */
     .info-note {
         background: var(--accent-lt);
-        border: 1px solid rgba(45,80,22,0.18);
+        border: 1px solid rgba(52,120,246,0.18);
         border-radius: 12px;
         padding: 14px 18px;
         font-size: 13px;
@@ -442,18 +442,6 @@
     </div>
 
     {{-- Alert --}}
-    @if(session('success'))
-    <div class="alert alert-success">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>{{ session('success') }}</span>
-    </div>
-    @endif
-    @if(session('error'))
-    <div class="alert alert-error">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-        <span>{{ session('error') }}</span>
-    </div>
-    @endif
     @if($errors->any())
     <div class="alert alert-error">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
@@ -468,7 +456,7 @@
     {{-- ── Event Info ── --}}
     <div class="card">
         <div class="card-title">
-            <span class="card-icon" style="background:rgba(45,80,22,0.1);color:var(--accent);">
+            <span class="card-icon" style="background:rgba(52,120,246,0.1);color:var(--accent);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </span>
             Informasi Event

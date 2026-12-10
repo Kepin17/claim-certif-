@@ -25,7 +25,7 @@
         border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius-sm);
     }
 
-    .filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,80,22,0.1); }
+    .filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,120,246,0.1); }
 
     .filter-select {
         padding: 10px 16px; font-family: 'Geist', sans-serif; font-size: 14px;
@@ -73,7 +73,7 @@
         border-radius: 100px;
     }
 
-    .action-badge.green { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(45,80,22,0.15); }
+    .action-badge.green { background: var(--accent-lt); color: var(--accent); border: 1px solid rgba(52,120,246,0.15); }
     .action-badge.red { background: var(--danger-lt); color: var(--danger); border: 1px solid rgba(140,44,26,0.15); }
     .action-badge.amber { background: rgba(251,191,36,0.15); color: #92400E; border: 1px solid rgba(217,119,6,0.2); }
     .action-badge.gray { background: rgba(0,0,0,0.05); color: var(--ink-mid); border: 1px solid rgba(0,0,0,0.08); }

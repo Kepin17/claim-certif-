@@ -378,7 +378,7 @@
 
         @if($certificate->status === 'pending')
             <div class="actions">
-                <form action="{{ route('admin.approve', $certificate->id) }}" method="POST" class="action-form">
+                <form action="{{ route('admin.approve', $certificate->id) }}" method="POST" class="action-form" data-progress="Approving claim" data-progress-steps="Validating claim…|Assigning certificate number…|Queueing certificate generation…">
                     @csrf
                     <button type="submit" class="action-btn approve">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -397,7 +397,7 @@
 
             <div id="rejectForm" class="reject-form hidden">
                 <h3 class="reject-form-title">Reject Claim</h3>
-                <form action="{{ route('admin.reject', $certificate->id) }}" method="POST">
+                <form action="{{ route('admin.reject', $certificate->id) }}" method="POST" data-progress="Rejecting claim" data-progress-steps="Saving rejection reason…|Sending notification email…">
                     @csrf
                     <div class="form-group">
                         <label for="rejection_reason" class="form-label">Rejection Reason</label>
